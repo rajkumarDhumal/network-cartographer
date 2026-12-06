@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+<title id="title">Network Cartographer — Visibility Horizon</title>
+<desc id="desc">Three concentric observation zones around this computer: passively heard information, information reachable with authorization, and information unknown from this vantage point. Six plain geometric device markers use solid, dashed, or dotted outlines to indicate evidence status.</desc>
+<defs>
+  <style>
+    text{font-family:Inter,'Segoe UI',Arial,sans-serif}
+    .title{font-size:29px;font-weight:750;letter-spacing:3px;fill:#f8fafc}
+    .ring-label{font-size:17px;font-weight:750;letter-spacing:1.1px;fill:#f8fafc;text-anchor:middle}
+    .name{font-size:21px;font-weight:700;fill:#f8fafc;text-anchor:middle}
+    .desc{font-size:16px;fill:#cbd5e1;text-anchor:middle}
+    .pilltext{font-size:15px;font-weight:600;text-anchor:middle}
+    .legend-title{font-size:15px;font-weight:750;fill:#e2e8f0}
+    .legend-text{font-size:14px;fill:#cbd5e1}
+    .cyan-ring{fill:none;stroke:#22d3ee;stroke-width:3}
+    .amber-ring{fill:none;stroke:#fbbf24;stroke-width:2.8;stroke-dasharray:12 10}
+    .unknown-ring{fill:none;stroke:#94a3b8;stroke-width:2.3;stroke-dasharray:4 9}
+    .centre{fill:#020306;stroke:#22d3ee;stroke-width:3}
+    .passive-pill{fill:#020306;stroke:#22d3ee;stroke-width:1.7}
+    .auth-pill{fill:#020306;stroke:#fbbf24;stroke-width:1.7}
+    .unknown-pill{fill:#020306;stroke:#94a3b8;stroke-width:1.7}
+    .passive-text{fill:#67e8f9}
+    .auth-text{fill:#fcd34d}
+    .unknown-text{fill:#cbd5e1}
+    .observed{fill:#020306;stroke:#22d3ee;stroke-width:3}
+    .inferred{fill:#020306;stroke:#4ade80;stroke-width:3;stroke-dasharray:8 6}
+    .unknown{fill:#020306;stroke:#94a3b8;stroke-width:2.8;stroke-dasharray:2 6}
+    .question{font-size:16px;font-weight:800;fill:#94a3b8;text-anchor:middle}
+    .legend-line-solid{stroke:#22d3ee;stroke-width:3}
+    .legend-line-dash{stroke:#4ade80;stroke-width:3;stroke-dasharray:8 6}
+    .legend-line-dot{stroke:#94a3b8;stroke-width:3;stroke-dasharray:2 6}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#000000"/>
+
+<!-- Transparent canvas. Flat outlines only; no fills, textures, gradients, glows or shadows. -->
+<text x="42" y="52" class="title">VISIBILITY HORIZON</text>
+
+<!-- Outer unknown boundary -->
+<circle cx="768" cy="540" r="454" class="unknown-ring"/>
+
+<!-- Middle authorization ring -->
+<circle cx="768" cy="540" r="320" class="amber-ring"/>
+
+<!-- Inner passive observation ring -->
+<circle cx="768" cy="540" r="204" class="cyan-ring"/>
+
+<!-- Ring labels in dedicated clear positions -->
+<rect x="585" y="75" width="366" height="38" rx="19" fill="#020306" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="768" y="100" class="ring-label">03 · UNKNOWN FROM HERE</text>
+
+<rect x="533" y="182" width="470" height="40" rx="20" fill="#020306" stroke="#fbbf24" stroke-width="1.4"/>
+<text x="768" y="208" class="ring-label">02 · REACHABLE WITH AUTHORIZATION</text>
+
+<rect x="587" y="303" width="362" height="40" rx="20" fill="#020306" stroke="#22d3ee" stroke-width="1.4"/>
+<text x="768" y="329" class="ring-label">01 · HEARD PASSIVELY</text>
+
+<!-- Centre: this computer -->
+<rect x="643" y="423" width="250" height="80" rx="40" class="centre"/>
+<text x="768" y="457" class="name">this computer</text>
+<text x="768" y="482" class="desc">Wi-Fi client</text>
+
+<!-- Passive heard zone pills -->
+<rect x="680" y="535" width="176" height="38" rx="19" class="passive-pill"/>
+<text x="768" y="560" class="pilltext passive-text">own traffic</text>
+
+<rect x="636" y="583" width="264" height="38" rx="19" class="passive-pill"/>
+<text x="768" y="608" class="pilltext passive-text">broadcast · multicast</text>
+
+<rect x="691" y="631" width="154" height="38" rx="19" class="passive-pill"/>
+<text x="768" y="656" class="pilltext passive-text">AP beacons</text>
+
+<!-- Authorized zone pills, positioned in left/right arcs -->
+<rect x="423" y="434" width="190" height="44" rx="22" class="auth-pill"/>
+<text x="518" y="461" class="pilltext auth-text">probes of your own devices</text>
+
+<rect x="930" y="434" width="204" height="44" rx="22" class="auth-pill"/>
+<text x="1032" y="461" class="pilltext auth-text">tier · scope · rate · expiry</text>
+
+<!-- Unknown zone pills, placed in the outer annulus -->
+<rect x="366" y="724" width="260" height="44" rx="22" class="unknown-pill"/>
+<text x="496" y="751" class="pilltext unknown-text">other clients' unicast traffic</text>
+
+<rect x="908" y="724" width="222" height="44" rx="22" class="unknown-pill"/>
+<text x="1019" y="751" class="pilltext unknown-text">AP + switch internals</text>
+
+<!-- Dotted path outward, labelled -->
+<path d="M1096 540 H1245" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+<rect x="1150" y="505" width="172" height="30" rx="15" fill="#020306" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1236" y="525" class="legend-text" text-anchor="middle">gateway → ISP → * * *</text>
+
+<!-- Six geometric device markers: solid = Observed, dashed = Inferred, dotted with ? = Unknown -->
+<!-- Solid observed: hexagon -->
+<polygon points="768,365 786,375 786,395 768,405 750,395 750,375" class="observed"/>
+<!-- Dashed inferred: circle -->
+<circle cx="1105" cy="333" r="18" class="inferred"/>
+<!-- Dotted unknown: rectangle -->
+<rect x="1195" y="580" width="42" height="30" rx="2" class="unknown"/>
+<text x="1216" y="601" class="question">?</text>
+<!-- Solid observed: small hexagon -->
+<polygon points="448,574 460,581 460,595 448,602 436,595 436,581" class="observed"/>
+<!-- Dashed inferred: rounded rectangle -->
+<rect x="1000" y="845" width="46" height="28" rx="8" class="inferred"/>
+<!-- Dotted unknown: square -->
+<rect x="635" y="844" width="32" height="32" class="unknown"/>
+<text x="651" y="866" class="question">?</text>
+
+<!-- Legend -->
+<rect x="1170" y="818" width="300" height="138" rx="10" fill="#020306" stroke="#475569" stroke-width="1.4"/>
+<text x="1193" y="848" class="legend-title">DEVICE EVIDENCE</text>
+<line x1="1194" y1="876" x2="1242" y2="876" class="legend-line-solid"/>
+<text x="1260" y="881" class="legend-text">Observed</text>
+<line x1="1194" y1="907" x2="1242" y2="907" class="legend-line-dash"/>
+<text x="1260" y="912" class="legend-text">Inferred</text>
+<line x1="1194" y1="938" x2="1242" y2="938" class="legend-line-dot"/>
+<text x="1260" y="943" class="legend-text">Unknown</text>
+
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+<title id="title">Network Cartographer — Presence from AP Beacons</title>
+<desc id="desc">Six-stage AP beacon presence estimation chain, a twelve-beacon timeline showing a persistent station count change from four to five, and a connected-AP visibility limitation.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto">
+    <path d="M1 1 L8.5 5 L1 9" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text{font-family:Inter,'Segoe UI',Arial,sans-serif}
+    .title{font-size:29px;font-weight:750;letter-spacing:3px;fill:#f8fafc}
+    .panel-title{font-size:20px;font-weight:750;letter-spacing:1.2px;fill:#f8fafc}
+    .name{font-size:18px;font-weight:700;fill:#f8fafc;text-anchor:middle}
+    .desc{font-size:14px;fill:#cbd5e1;text-anchor:middle}
+    .caption{font-size:16px;fill:#cbd5e1;text-anchor:middle}
+    .panel{fill:none;stroke:#475569;stroke-width:1.5}
+    .cyan{fill:#020306;stroke:#22d3ee;stroke-width:3}
+    .teal{fill:#020306;stroke:#2dd4bf;stroke-width:3}
+    .indigo{fill:#020306;stroke:#818cf8;stroke-width:3}
+    .arrow{fill:none;stroke:#e2e8f0;stroke-width:2;marker-end:url(#arrow);stroke-linecap:round}
+    .inferred{fill:#020306;stroke:#4ade80;stroke-width:1.7}
+    .inferred-text{font-size:12px;font-weight:750;fill:#4ade80;text-anchor:middle}
+    .tick{stroke:#94a3b8;stroke-width:2.2;stroke-linecap:round}
+    .timeline{stroke:#64748b;stroke-width:1.7}
+    .count{font-size:19px;font-weight:700;fill:#e2e8f0;text-anchor:middle}
+    .count-active{font-size:21px;font-weight:800;fill:#22d3ee;text-anchor:middle}
+    .limit-note{font-size:19px;fill:#cbd5e1;text-anchor:middle}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#000000"/>
+
+<!-- Transparent canvas; no background fill, texture, gradients, glow, or shadows. -->
+<text x="42" y="55" class="title">PRESENCE FROM AP BEACONS</text>
+
+<!-- Main process panel -->
+<rect x="36" y="96" width="1464" height="660" rx="10" class="panel"/>
+<text x="64" y="138" class="panel-title">01 · FROM BEACON TO DEVICE COUNT</text>
+
+<!-- Six evenly spaced nodes -->
+<rect x="60" y="222" width="160" height="142" rx="20" class="cyan"/>
+<text x="140" y="275" class="name">AP beacon</text>
+<text x="140" y="310" class="desc">BSS Load + TIM</text>
+
+<rect x="310" y="222" width="160" height="142" rx="20" class="teal"/>
+<text x="390" y="275" class="name">read every 2 s</text>
+<text x="390" y="310" class="desc">connected AP only</text>
+
+<rect x="560" y="222" width="160" height="142" rx="20" class="indigo"/>
+<text x="640" y="275" class="name">debounce</text>
+<text x="640" y="310" class="desc">2 reads + 12 s hold</text>
+
+<rect x="810" y="222" width="160" height="142" rx="20" class="indigo"/>
+<text x="890" y="288" class="name">join / leave event</text>
+
+<rect x="1060" y="222" width="160" height="142" rx="20" class="indigo"/>
+<text x="1140" y="270" class="name">match to a</text>
+<text x="1140" y="295" class="name">device</text>
+<text x="1140" y="329" class="desc">seen in the same window</text>
+
+<rect x="1310" y="222" width="160" height="142" rx="20" class="indigo"/>
+<text x="1390" y="275" class="name">device count</text>
+<text x="1390" y="310" class="desc">+ hidden-device</text>
+<text x="1390" y="333" class="desc">estimate</text>
+
+<!-- Five arrows; final edge carries the Inferred pill -->
+<path d="M220 293 H310" class="arrow"/>
+<path d="M470 293 H560" class="arrow"/>
+<path d="M720 293 H810" class="arrow"/>
+<path d="M970 293 H1060" class="arrow"/>
+<path d="M1220 293 H1310" class="arrow"/>
+
+<rect x="1225" y="277" width="80" height="32" rx="16" class="inferred"/>
+<text x="1265" y="298" class="inferred-text">Inferred</text>
+
+<!-- Timeline -->
+<line x1="166" y1="573" x2="1370" y2="573" class="timeline"/>
+
+<!-- 12 beacon ticks -->
+<g class="tick">
+  <line x1="190" y1="558" x2="190" y2="588"/>
+  <line x1="292" y1="558" x2="292" y2="588"/>
+  <line x1="394" y1="558" x2="394" y2="588"/>
+  <line x1="496" y1="558" x2="496" y2="588"/>
+  <line x1="598" y1="558" x2="598" y2="588"/>
+  <line x1="700" y1="558" x2="700" y2="588"/>
+  <line x1="802" y1="550" x2="802" y2="596" stroke="#22d3ee" stroke-width="3"/>
+  <line x1="904" y1="558" x2="904" y2="588"/>
+  <line x1="1006" y1="558" x2="1006" y2="588"/>
+  <line x1="1108" y1="558" x2="1108" y2="588"/>
+  <line x1="1210" y1="558" x2="1210" y2="588"/>
+  <line x1="1312" y1="558" x2="1312" y2="588"/>
+</g>
+
+<!-- Step from 4 to 5 at the seventh beacon -->
+<text x="700" y="533" class="count">4</text>
+<circle cx="802" cy="523" r="22" fill="#020306" stroke="#22d3ee" stroke-width="2.6"/>
+<text x="802" y="530" class="count-active">5</text>
+
+<text x="768" y="673" class="caption">a step must persist before it counts</text>
+
+<!-- Limit panel -->
+<rect x="36" y="788" width="1464" height="150" rx="10" class="panel"/>
+<text x="64" y="832" class="panel-title">02 · LIMIT</text>
+<text x="768" y="884" class="limit-note">counts only what the connected access point exposes</text>
+</svg>

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
+<title id="title">Network Cartographer — horizontal crate dependency map</title>
+<desc id="desc">Three adjacent vertical columns laid out left to right: Client, Rust Workspace, and Host. Solid arrows show Cargo dependencies; dashed arrows show runtime connections.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto">
+    <path d="M1 1 L8.5 5 L1 9" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrowStart" markerWidth="10" markerHeight="10" refX="1.5" refY="5" orient="auto">
+    <path d="M9 1 L1.5 5 L9 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text{font-family:Inter,'Segoe UI',Arial,sans-serif}
+    .title{font-size:31px;font-weight:750;letter-spacing:3px;fill:#f8fafc}
+    .subhead{font-size:15px;letter-spacing:1px;fill:#94a3b8}
+    .panelTitle{font-size:23px;font-weight:750;letter-spacing:1.4px;fill:#f8fafc}
+    .panelDesc{font-size:14px;fill:#94a3b8}
+    .name{font-size:21px;font-weight:700;fill:#f8fafc;text-anchor:middle}
+    .desc{font-size:15px;fill:#cbd5e1;text-anchor:middle}
+    .small{font-size:14px;fill:#cbd5e1}
+    .legend{font-size:15px;fill:#e2e8f0}
+    .panel{fill:none;stroke:#475569;stroke-width:1.6}
+    .app{fill:#020306;stroke:#818cf8;stroke-width:3}
+    .observe{fill:#020306;stroke:#2dd4bf;stroke-width:3}
+    .storage{fill:#020306;stroke:#f59e0b;stroke-width:3}
+    .shared{fill:#020306;stroke:#c084fc;stroke-width:3}
+    .client{fill:#020306;stroke:#4ade80;stroke-width:3}
+    .host{fill:#020306;stroke:#38bdf8;stroke-width:3}
+    .dep{fill:none;stroke:#e2e8f0;stroke-width:1.9;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}
+    .runtime{fill:none;stroke:#94a3b8;stroke-width:2;stroke-dasharray:4 8;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}
+    .runtimeBoth{fill:none;stroke:#94a3b8;stroke-width:2;stroke-dasharray:4 8;marker-start:url(#arrowStart);marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}
+    .tag{fill:#020817;stroke:#334155;stroke-width:1.2}
+    .tagText{font-size:13px;font-weight:600;fill:#9bdcff;text-anchor:middle}
+    .sectionLine{stroke:#334155;stroke-width:1}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#000000"/>
+
+
+<text x="48" y="56" class="title">NETWORK CARTOGRAPHER</text>
+<text x="50" y="85" class="subhead">CRATE DEPENDENCIES · RUNTIME CONNECTIONS · LOCAL HOST INTEGRATION</text>
+
+<!-- Three equal-height, side-by-side columns -->
+<rect x="38" y="118" width="330" height="890" rx="12" class="panel"/>
+<rect x="390" y="118" width="1000" height="890" rx="12" class="panel"/>
+<rect x="1412" y="118" width="350" height="890" rx="12" class="panel"/>
+
+<text x="64" y="163" class="panelTitle">01 · CLIENT</text>
+<text x="64" y="188" class="panelDesc">Browser interface</text>
+<line x1="60" y1="207" x2="344" y2="207" class="sectionLine"/>
+
+<text x="418" y="163" class="panelTitle">02 · RUST WORKSPACE</text>
+<text x="418" y="188" class="panelDesc">Cargo crates · internal dependencies</text>
+<line x1="416" y1="207" x2="1364" y2="207" class="sectionLine"/>
+
+<text x="1440" y="163" class="panelTitle">03 · HOST</text>
+<text x="1440" y="188" class="panelDesc">Operating system &amp; storage</text>
+<line x1="1438" y1="207" x2="1736" y2="207" class="sectionLine"/>
+
+<!-- Client -->
+<rect x="82" y="492" width="242" height="112" rx="18" class="client"/>
+<text x="203" y="537" class="name">web/</text>
+<text x="203" y="566" class="desc">React + TypeScript</text>
+<text x="203" y="587" class="desc">Topology · inventory · analysis</text>
+
+<rect x="77" y="650" width="252" height="88" rx="12" fill="#020306" stroke="#334155" stroke-width="1.4"/>
+<text x="203" y="680" class="desc">Local browser client</text>
+<text x="203" y="704" class="desc">HTTP REST + SSE</text>
+<text x="203" y="725" class="desc">Loopback only</text>
+
+<!-- Rust workspace -->
+<rect x="695" y="245" width="390" height="76" rx="16" class="app"/>
+<text x="890" y="276" class="name">nc-server</text>
+<text x="890" y="301" class="desc">composition root · local server</text>
+
+<rect x="465" y="390" width="330" height="82" rx="16" class="app"/>
+<text x="630" y="424" class="name">nc-api</text>
+<text x="630" y="449" class="desc">REST · SSE · control traits</text>
+
+<rect x="1000" y="390" width="330" height="82" rx="4" class="app"/>
+<path d="M1017 390 V472 M1313 390 V472" stroke="#818cf8" stroke-width="3"/>
+<text x="1165" y="424" class="name">nc-lab</text>
+<text x="1165" y="449" class="desc">synthetic networks · experiments</text>
+
+<rect x="445" y="570" width="290" height="88" rx="18" class="observe"/>
+<text x="590" y="606" class="name">nc-observe</text>
+<text x="590" y="632" class="desc">Windows observation · probes</text>
+
+<rect x="805" y="560" width="360" height="108" rx="18" class="app"/>
+<text x="985" y="598" class="name">nc-engine</text>
+<text x="985" y="625" class="desc">discovery · identity · inference</text>
+<text x="985" y="648" class="desc">presence · history</text>
+
+<polygon points="1205,610 1230,575 1352,575 1377,610 1352,665 1230,665" class="app"/>
+<text x="1291" y="612" class="name">nc-graph</text>
+<text x="1291" y="638" class="desc">paths · connectivity</text>
+
+<path d="M840 770 C840 747 1130 747 1130 770 V842 C1130 865 840 865 840 842 Z" fill="#020306" stroke="#f59e0b" stroke-width="3"/>
+<ellipse cx="985" cy="770" rx="145" ry="23" fill="#020306" stroke="#f59e0b" stroke-width="3"/>
+<path d="M840 842 C840 865 1130 865 1130 842" fill="none" stroke="#f59e0b" stroke-width="3"/>
+<text x="985" y="813" class="name">nc-store</text>
+<text x="985" y="839" class="desc">persistence · migrations</text>
+
+<polygon points="475,780 500,750 700,750 725,780 700,840 500,840" class="shared"/>
+<text x="600" y="790" class="name">nc-model</text>
+<text x="600" y="817" class="desc">domain · evidence contracts</text>
+
+<!-- Cargo dependency arrows -->
+<path d="M820 321 V352 H630 V390" class="dep"/>
+<path d="M960 321 V352 H1165 V390" class="dep"/>
+<path d="M630 472 V520 H590 V570" class="dep"/>
+<path d="M685 472 V520 H985 V560" class="dep"/>
+<path d="M1165 472 V520 H985 V560" class="dep"/>
+<path d="M985 668 V718 H985 V747" class="dep"/>
+<path d="M1165 612 H1205" class="dep"/>
+<path d="M590 658 V715 H600 V750" class="dep"/>
+<path d="M840 808 H725" class="dep"/>
+
+<!-- Client <-> API runtime link -->
+<path d="M324 548 H420 V431 H465" class="runtimeBoth"/>
+<rect x="347" y="475" width="154" height="27" rx="13" class="tag"/>
+<text x="424" y="494" class="tagText">HTTP REST + SSE</text>
+
+<!-- Host nodes -->
+<polygon points="1460,440 1483,388 1694,388 1717,440 1694,492 1483,492" class="host"/>
+<text x="1588" y="426" class="name">Windows APIs</text>
+<text x="1588" y="452" class="desc">WLAN · IP Helper</text>
+<text x="1588" y="473" class="desc">optional Npcap</text>
+
+<path d="M1465 735 C1465 714 1708 714 1708 735 V823 C1708 844 1465 844 1465 823 Z" fill="#020306" stroke="#f59e0b" stroke-width="3"/>
+<ellipse cx="1586.5" cy="735" rx="121.5" ry="21" fill="#020306" stroke="#f59e0b" stroke-width="3"/>
+<path d="M1465 823 C1465 844 1708 844 1708 823" fill="none" stroke="#f59e0b" stroke-width="3"/>
+<text x="1586" y="780" class="name">PostgreSQL</text>
+<text x="1586" y="808" class="desc">local database</text>
+
+<!-- Runtime links routed outside crate nodes -->
+<path d="M735 614 H750 V940 H1400 V440 H1460" class="runtime"/>
+<rect x="1082" y="914" width="92" height="26" rx="13" class="tag"/>
+<text x="1128" y="932" class="tagText">OS calls</text>
+
+<path d="M1130 806 H1465" class="runtime"/>
+<rect x="1267" y="775" width="68" height="26" rx="13" class="tag"/>
+<text x="1301" y="793" class="tagText">sqlx</text>
+
+<rect x="475" y="872" width="250" height="54" rx="12" fill="#020306" stroke="#64748b" stroke-width="1.4"/>
+<text x="600" y="895" class="desc">Shared contract dependency</text>
+<text x="600" y="916" class="desc">used by six workspace crates</text>
+
+<!-- Legend -->
+<path d="M60 1050 H112" class="dep"/>
+<text x="128" y="1055" class="legend">Cargo dependency</text>
+<path d="M330 1050 H382" class="runtime"/>
+<text x="398" y="1055" class="legend">Runtime / host connection</text>
+<rect x="685" y="1037" width="34" height="24" rx="8" class="app"/>
+<text x="730" y="1055" class="legend">Application crate</text>
+<rect x="900" y="1037" width="34" height="24" rx="8" class="observe"/>
+<text x="945" y="1055" class="legend">Observation</text>
+<rect x="1090" y="1037" width="34" height="24" rx="8" class="storage"/>
+<text x="1135" y="1055" class="legend">Storage</text>
+<rect x="1260" y="1037" width="34" height="24" rx="8" class="shared"/>
+<text x="1305" y="1055" class="legend">Shared model</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+<title id="title">Network Cartographer — Authorization Gate</title>
+<desc id="desc">A top-to-bottom authorization checklist gates active probes. Each failed check routes to one shared refused-with-a-reason outcome; all six passed checks allow a probe and audit record.</desc>
+
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto">
+    <path d="M1 1 L8.5 5 L1 9" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text{font-family:Inter,'Segoe UI',Arial,sans-serif}
+    .title{font-size:29px;font-weight:750;letter-spacing:3px;fill:#f8fafc}
+    .panel-title{font-size:19px;font-weight:750;letter-spacing:1.2px;fill:#f8fafc}
+    .name{font-size:19px;font-weight:700;fill:#f8fafc;text-anchor:middle}
+    .desc{font-size:14px;fill:#cbd5e1;text-anchor:middle}
+    .small{font-size:14px;fill:#cbd5e1}
+    .panel{fill:none;stroke:#475569;stroke-width:1.5}
+    .solid{fill:none;stroke:#e2e8f0;stroke-width:2;marker-end:url(#arr);stroke-linecap:round;stroke-linejoin:round}
+    .dotted{fill:none;stroke:#e879f9;stroke-width:2;stroke-dasharray:6 7;marker-end:url(#arr);stroke-linecap:round;stroke-linejoin:round}
+    .control{fill:none;stroke:#94a3b8;stroke-width:2;stroke-dasharray:4 7;marker-end:url(#arr);stroke-linecap:round;stroke-linejoin:round}
+    .app{fill:#020306;stroke:#818cf8;stroke-width:3}
+    .observe{fill:#020306;stroke:#2dd4bf;stroke-width:3}
+    .auth{fill:#020306;stroke:#fbbf24;stroke-width:3}
+    .storage{fill:#020306;stroke:#fb9b1f;stroke-width:3}
+    .lab{fill:#020306;stroke:#e879f9;stroke-width:3}
+    .green{fill:#020306;stroke:#4ade80;stroke-width:2}
+    .grey{fill:#020306;stroke:#94a3b8;stroke-width:2}
+    .pill{fill:#020306;stroke:#334155;stroke-width:1.2}
+    .pilltext{font-size:13px;font-weight:650;fill:#cbd5e1;text-anchor:middle}
+    .inferred{font-size:13px;font-weight:750;fill:#4ade80;text-anchor:middle}
+    .ambertext{font-size:13px;font-weight:750;fill:#fbbf24;text-anchor:middle}
+    .fuchsiatext{font-size:13px;font-weight:750;fill:#e879f9;text-anchor:middle}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#000000"/>
+<text x="42" y="55" class="title">AUTHORIZATION GATE</text>
+<rect x="36" y="88" width="1528" height="1036" rx="10" class="panel"/>
+<text x="64" y="130" class="panel-title">01 · BEFORE ANY ACTIVE PROBE</text>
+
+<!-- Margin note -->
+<rect x="74" y="245" width="300" height="158" rx="14" class="grey"/>
+<text x="224" y="282" class="desc">light self-measurements</text>
+<text x="224" y="308" class="desc">of your own gateway</text>
+<text x="224" y="334" class="desc">are the only exception</text>
+
+<!-- Request -->
+<rect x="500" y="165" width="500" height="86" rx="43" class="app"/>
+<text x="750" y="199" class="name">probe request</text>
+<text x="750" y="227" class="desc">discovery · RTT · service check · enterprise map</text>
+
+<!-- Six hexagonal checks, same centre line -->
+<path d="M750 251 V282" class="solid"/>
+
+<polygon points="530,324 560,282 940,282 970,324 940,366 560,366" class="auth"/>
+<text x="750" y="332" class="name">authorization exists?</text>
+
+<path d="M750 366 V386" class="solid"/>
+<polygon points="530,428 560,386 940,386 970,428 940,470 560,470" class="auth"/>
+<text x="750" y="425" class="name">in force?</text>
+<text x="750" y="451" class="desc">not expired or revoked</text>
+
+<path d="M750 470 V490" class="solid"/>
+<polygon points="530,532 560,490 940,490 970,532 940,574 560,574" class="auth"/>
+<text x="750" y="540" class="name">tier allows the method?</text>
+
+<path d="M750 574 V594" class="solid"/>
+<polygon points="530,636 560,594 940,594 970,636 940,678 560,678" class="auth"/>
+<text x="750" y="633" class="name">target in scope?</text>
+<text x="750" y="659" class="desc">inside the granted CIDRs</text>
+
+<path d="M750 678 V698" class="solid"/>
+<polygon points="530,740 560,698 940,698 970,740 940,782 560,782" class="auth"/>
+<text x="750" y="737" class="name">private address space?</text>
+<text x="750" y="763" class="desc">never public or ISP ranges</text>
+
+<path d="M750 782 V802" class="solid"/>
+<polygon points="530,844 560,802 940,802 970,844 940,886 560,886" class="auth"/>
+<text x="750" y="852" class="name">within rate limit and budget?</text>
+
+<!-- One shared refusal capsule -->
+<rect x="1130" y="282" width="330" height="604" rx="72" class="grey"/>
+<text x="1295" y="562" class="name">refused</text>
+<text x="1295" y="594" class="desc">with a reason</text>
+
+<!-- Six parallel dotted refusal branches into one shared outcome -->
+<path d="M970 324 H1130" class="control"/>
+<path d="M970 428 H1130" class="control"/>
+<path d="M970 532 H1130" class="control"/>
+<path d="M970 636 H1130" class="control"/>
+<path d="M970 740 H1130" class="control"/>
+<path d="M970 844 H1130" class="control"/>
+
+<!-- Passed path from the last gate -->
+<path d="M750 886 V948" class="solid"/>
+<rect x="600" y="948" width="300" height="76" rx="38" class="green"/>
+<text x="750" y="994" class="name">probe sent</text>
+
+<path d="M750 1024 V1060" class="solid"/>
+<rect x="610" y="1060" width="280" height="48" rx="24" class="app"/>
+<text x="750" y="1091" class="desc">audit record written</text>
+</svg>

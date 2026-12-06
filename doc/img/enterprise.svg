@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200" role="img" aria-labelledby="title desc">
+<title id="title">Network Cartographer — Enterprise L3 Mapping</title>
+<desc id="desc">A seven-stage enterprise Layer 3 mapping pipeline laid out in two readable rows, with authorization on the first step and a dotted what-if feedback route from the final topology tree back to the initial route survey.</desc>
+
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto">
+    <path d="M1 1 L8.5 5 L1 9" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text{font-family:Inter,'Segoe UI',Arial,sans-serif}
+    .title{font-size:29px;font-weight:750;letter-spacing:3px;fill:#f8fafc}
+    .panel-title{font-size:19px;font-weight:750;letter-spacing:1.2px;fill:#f8fafc}
+    .name{font-size:19px;font-weight:700;fill:#f8fafc;text-anchor:middle}
+    .desc{font-size:14px;fill:#cbd5e1;text-anchor:middle}
+    .small{font-size:14px;fill:#cbd5e1}
+    .panel{fill:none;stroke:#475569;stroke-width:1.5}
+    .solid{fill:none;stroke:#e2e8f0;stroke-width:2;marker-end:url(#arr);stroke-linecap:round;stroke-linejoin:round}
+    .dotted{fill:none;stroke:#e879f9;stroke-width:2;stroke-dasharray:6 7;marker-end:url(#arr);stroke-linecap:round;stroke-linejoin:round}
+    .app{fill:#020306;stroke:#818cf8;stroke-width:3}
+    .observe{fill:#020306;stroke:#2dd4bf;stroke-width:3}
+    .auth{fill:#020306;stroke:#fbbf24;stroke-width:3}
+    .storage{fill:#020306;stroke:#fb9b1f;stroke-width:3}
+    .lab{fill:#020306;stroke:#e879f9;stroke-width:3}
+    .green{fill:#020306;stroke:#4ade80;stroke-width:2}
+    .grey{fill:#020306;stroke:#94a3b8;stroke-width:2}
+    .pill{fill:#020306;stroke:#334155;stroke-width:1.2}
+    .pilltext{font-size:13px;font-weight:650;fill:#cbd5e1;text-anchor:middle}
+    .inferred{font-size:13px;font-weight:750;fill:#4ade80;text-anchor:middle}
+    .ambertext{font-size:13px;font-weight:750;fill:#fbbf24;text-anchor:middle}
+    .fuchsiatext{font-size:13px;font-weight:750;fill:#e879f9;text-anchor:middle}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#000000"/>
+<text x="42" y="55" class="title">ENTERPRISE L3 MAPPING</text>
+<rect x="36" y="88" width="1728" height="1010" rx="10" class="panel"/>
+<text x="64" y="130" class="panel-title">01 · PIPELINE</text>
+
+<!-- Top row: stages 1 to 4 -->
+<rect x="90" y="250" width="340" height="130" rx="65" class="observe"/>
+<text x="260" y="302" class="name">route survey</text>
+<text x="260" y="334" class="desc">one trace per /16</text>
+
+<rect x="515" y="250" width="340" height="130" rx="65" class="app"/>
+<text x="685" y="302" class="name">sample</text>
+<text x="685" y="334" class="desc">likeliest first, probe budget</text>
+
+<rect x="940" y="250" width="340" height="130" rx="65" class="app"/>
+<text x="1110" y="318" class="name">trace live hosts</text>
+
+<rect x="1365" y="250" width="340" height="130" rx="65" class="app"/>
+<text x="1535" y="302" class="name">infer subnets</text>
+<text x="1535" y="334" class="desc">boundary from the gateway</text>
+
+<!-- Top-row arrows -->
+<path d="M430 315 H515" class="solid"/>
+<path d="M855 315 H940" class="solid"/>
+<path d="M1280 315 H1365" class="solid"/>
+
+<!-- Needs authorization pill on first arrow -->
+<rect x="390" y="202" width="166" height="32" rx="16" class="auth"/>
+<text x="473" y="223" class="ambertext">needs authorization</text>
+
+<!-- Connector to second row, down from step 4 to step 5 -->
+<path d="M1535 380 V570" class="solid"/>
+
+<!-- Bottom row: stages 5, 6, 7 in right-to-left reading order -->
+<rect x="1365" y="570" width="340" height="130" rx="65" class="app"/>
+<text x="1535" y="620" class="name">resolve routers</text>
+<text x="1535" y="652" class="desc">point-to-point mates · names</text>
+
+<rect x="730" y="570" width="340" height="130" rx="65" class="app"/>
+<text x="900" y="620" class="name">build L3 graph</text>
+<text x="900" y="652" class="desc">articulation points · bridges</text>
+
+<rect x="95" y="570" width="340" height="130" rx="65" class="green"/>
+<text x="265" y="620" class="name">site → subnet → host tree</text>
+
+<!-- Bottom arrows, following snake path right to left -->
+<path d="M1365 635 H1070" class="solid"/>
+<path d="M730 635 H435" class="solid"/>
+
+<!-- What-if feedback route from final stage back to first, outside main path -->
+<path d="M265 700 V860 H65 V315 H90" class="dotted"/>
+<rect x="92" y="786" width="235" height="34" rx="17" class="lab"/>
+<text x="209" y="808" class="fuchsiatext">what-if: remove a router</text>
+
+<!-- Validation note -->
+<text x="900" y="1012" class="small" text-anchor="middle">validated in the lab only: 0.99 / 0.96 subnet match</text>
+</svg>

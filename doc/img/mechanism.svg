@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200" role="img" aria-labelledby="title desc">
+<title id="title">Network Cartographer — How the Evidence Loop Works</title>
+<desc id="desc">Three-column process diagram: Collect observations with authorization, Interpret evidence into labeled results, and Check predictions through a synthetic lab with known ground truth.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto">
+    <path d="M1 1 L8.5 5 L1 9" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text{font-family:Inter,'Segoe UI',Arial,sans-serif}
+    .title{font-size:31px;font-weight:750;letter-spacing:3px;fill:#f8fafc}
+    .panel-title{font-size:22px;font-weight:750;letter-spacing:1.5px;fill:#f8fafc}
+    .name{font-size:21px;font-weight:700;fill:#f8fafc;text-anchor:middle}
+    .desc{font-size:16px;fill:#cbd5e1;text-anchor:middle}
+    .note{font-size:16px;fill:#cbd5e1;text-anchor:middle}
+    .panel{fill:none;stroke:#475569;stroke-width:1.5}
+    .auth{fill:#020306;stroke:#fbbf24;stroke-width:3}
+    .measure{fill:#020306;stroke:#22d3ee;stroke-width:3}
+    .record{fill:#020306;stroke:#fb9b1f;stroke-width:3}
+    .derive{fill:#020306;stroke:#818cf8;stroke-width:3}
+    .label{fill:#020306;stroke:#c084fc;stroke-width:3}
+    .lab{fill:#020306;stroke:#e879f9;stroke-width:3}
+    .score{fill:#020306;stroke:#facc15;stroke-width:3}
+    .solid{fill:none;stroke:#e2e8f0;stroke-width:2;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}
+    .dotted{fill:none;stroke:#e879f9;stroke-width:2.2;stroke-dasharray:7 8;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}
+    .pill{fill:#020306;stroke-width:2}
+    .pilltext{font-size:16px;font-weight:700;text-anchor:middle}
+    .cyan{stroke:#22d3ee}.cyanText{fill:#22d3ee}
+    .green{stroke:#4ade80}.greenText{fill:#4ade80}
+    .amber{stroke:#fbbf24}.amberText{fill:#fbbf24}
+    .fuchsia{stroke:#e879f9}.fuchsiaText{fill:#e879f9}
+    .grey{stroke:#94a3b8}.greyText{fill:#94a3b8}
+    .arrow-label{font-size:14px;font-weight:650;fill:#9bdcff;text-anchor:middle}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#000000"/>
+
+
+<text x="48" y="58" class="title">HOW THE EVIDENCE LOOP WORKS</text>
+
+<!-- Three equally weighted panels -->
+<rect x="38" y="108" width="555" height="820" rx="10" class="panel"/>
+<rect x="622" y="108" width="555" height="820" rx="10" class="panel"/>
+<rect x="1206" y="108" width="556" height="820" rx="10" class="panel"/>
+
+<text x="68" y="153" class="panel-title">01 · COLLECT</text>
+<text x="652" y="153" class="panel-title">02 · INTERPRET</text>
+<text x="1236" y="153" class="panel-title">03 · CHECK</text>
+
+<!-- COLLECT: authorization hexagon -->
+<polygon points="168,270 205,226 425,226 462,270 425,314 205,314" class="auth"/>
+<text x="315" y="261" class="name">consent + authorization</text>
+<text x="315" y="289" class="desc">before any active probe</text>
+
+<!-- COLLECT: measure -->
+<path d="M315 314 V395" class="solid"/>
+<rect x="166" y="395" width="298" height="104" rx="52" class="measure"/>
+<text x="315" y="438" class="name">measure</text>
+<text x="315" y="468" class="desc">scan · listen · probe</text>
+
+<!-- COLLECT: record cylinder -->
+<path d="M154 650 C154 626 476 626 476 650 V734 C476 758 154 758 154 734 Z" fill="#020306" stroke="#fb9b1f" stroke-width="3"/>
+<ellipse cx="315" cy="650" rx="161" ry="24" fill="#020306" stroke="#fb9b1f" stroke-width="3"/>
+<path d="M154 734 C154 758 476 758 476 734" fill="none" stroke="#fb9b1f" stroke-width="3"/>
+<path d="M315 499 V626" class="solid"/>
+<rect x="340" y="548" width="134" height="28" rx="14" fill="#0a1626" stroke="#1d3a5d" stroke-width="1.3"/>
+<text x="407" y="567" class="arrow-label">observations</text>
+<text x="315" y="695" class="name">record</text>
+<text x="315" y="723" class="desc">source · method · time</text>
+
+<!-- INTERPRET: derive -->
+<rect x="744" y="252" width="310" height="126" rx="22" class="derive"/>
+<text x="899" y="296" class="name">derive</text>
+<text x="899" y="329" class="desc">graph · identity · inference</text>
+<text x="899" y="355" class="desc">presence · history</text>
+
+<!-- record -> derive cross-panel -->
+<path d="M476 692 H600 V315 H744" class="solid"/>
+
+<!-- label every result -->
+<path d="M899 378 V486" class="solid"/>
+<rect x="744" y="486" width="310" height="92" rx="20" class="label"/>
+<text x="899" y="523" class="name">label every result</text>
+<text x="899" y="551" class="desc">with its evidence</text>
+
+<!-- evidence status pills -->
+<rect x="676" y="632" width="145" height="48" rx="24" class="pill cyan"/>
+<text x="748" y="662" class="pilltext cyanText">Observed</text>
+
+<rect x="834" y="632" width="145" height="48" rx="24" class="pill green"/>
+<text x="906" y="662" class="pilltext greenText">Inferred</text>
+
+<rect x="992" y="632" width="145" height="48" rx="24" class="pill amber"/>
+<text x="1064" y="662" class="pilltext amberText">Predicted</text>
+
+<rect x="758" y="716" width="166" height="48" rx="24" class="pill fuchsia"/>
+<text x="841" y="746" class="pilltext fuchsiaText">Simulated</text>
+
+<rect x="940" y="716" width="166" height="48" rx="24" class="pill grey"/>
+<text x="1023" y="746" class="pilltext greyText">Unknown</text>
+
+<!-- CHECK: calibration lab rectangle with side bars -->
+<rect x="1290" y="252" width="388" height="148" rx="3" class="lab"/>
+<path d="M1308 252 V400 M1660 252 V400" stroke="#e879f9" stroke-width="3"/>
+<text x="1484" y="296" class="name">calibrate in the lab</text>
+<text x="1484" y="329" class="desc">known ground truth</text>
+<text x="1484" y="355" class="desc">scored experiments</text>
+
+<!-- CHECK: score predictions -->
+
+<rect x="1280" y="520" width="408" height="154" rx="22" class="score"/>
+<text x="1484" y="562" class="name">score predictions</text>
+<text x="1484" y="598" class="desc">outcome vs a simple baseline</text>
+<text x="1484" y="630" class="desc">hidden if no better</text>
+
+<!-- Label every result -> score predictions -->
+<path d="M1054 532 H1280" class="solid"/>
+
+<!-- Dotted lab calibration feedback to derive; routed through dedicated top feedback lane -->
+<path d="M1290 326 H1190 V205 H899 V252" class="dotted"/>
+
+<!-- Footer -->
+<text x="900" y="1012" class="note">A gap in the evidence is shown as Unknown, never filled with a guess.</text>
+</svg>
