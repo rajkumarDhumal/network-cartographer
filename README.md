@@ -1,26 +1,23 @@
-<p align="center">
-  <img src="assets/network-cartographer-banner.svg" alt="Network Cartographer — map what you can observe; show what you cannot" width="100%">
-</p>
+```text
+                 .       o                         .
+          o-----/ \-----o-----o             o-----'
+           \   /   \   /       \           /
+            \ /     \ /         \         /
+             o-------o-----------o-------o
+              \     /             \     /
+               \   /               \   /
+                o-'                 `-o
 
-<p align="center">
-  <img alt="Active development" src="https://img.shields.io/badge/status-active%20development-42c9a5?style=flat-square">
-  <img alt="Windows 11" src="https://img.shields.io/badge/platform-Windows%2011-4b9fe8?style=flat-square">
-  <img alt="Rust backend" src="https://img.shields.io/badge/backend-Rust-cc7545?style=flat-square">
-  <img alt="React and TypeScript" src="https://img.shields.io/badge/frontend-React%20%2B%20TypeScript-589fc8?style=flat-square">
-</p>
+        N E T W O R K   C A R T O G R A P H E R
+```
 
-<p align="center">
-  <strong>A local network observatory built around evidence, uncertainty, and honest visibility.</strong><br>
-  See what your vantage point can reveal. Keep every conclusion tied to how it was learned.
-</p>
+**A local network observatory built around evidence, uncertainty, and honest visibility.**
 
-<p align="center">
-  <a href="#-at-a-glance">Overview</a> ·
-  <a href="#-capabilities">Capabilities</a> ·
-  <a href="#-architecture">Architecture</a> ·
-  <a href="#-get-started">Get started</a> ·
-  <a href="doc/plan.md">Roadmap</a>
-</p>
+See what your vantage point can reveal. Keep every conclusion tied to how it was learned.
+
+`ACTIVE DEVELOPMENT` · `WINDOWS 11` · `RUST` · `REACT + TYPESCRIPT`
+
+[Overview](#-at-a-glance) · [Capabilities](#-capabilities) · [Architecture](#-architecture) · [Get started](#-get-started) · [Roadmap](doc/plan.md)
 
 ---
 
@@ -68,33 +65,42 @@ Every map is a view from the observing computer—not a promise of complete netw
 
 ## 🗺️ Architecture
 
-```mermaid
-flowchart LR
-    subgraph host[Windows observing computer]
-        observe[Host and Wi-Fi observations]
-        capture[Optional visible-frame capture]
-        probes[Authorized, bounded probes]
-    end
+```text
+ browser UI (web/) -- REST + SSE over loopback --> nc-server
+                                                    |
+                         serves UI + API; wires controls and background work
+                                                    |
+                      +-----------------------------+-------------------+
+                      |                             |                   |
+                      v                             v                   v
+                   nc-api                      nc-observe             nc-lab
+                      |                             |                   |
+                      |                      Windows APIs, WLAN,       |
+                      |                      optional Npcap             |
+                      |                             |                   |
+                      +--------------+--------------+-------------------+
+                                     |                                  |
+                                     v                                  |
+                                 nc-engine <----------------------------+
+                                  /   |   \
+                                 /    |    \
+                                v     v     v
+                         nc-graph  nc-model  nc-store ----> PostgreSQL
+```
 
-    subgraph core[Rust application]
-        model[Evidence model]
-        engine[Discovery and inference]
-        graph[Graph and history]
-        api[Local REST and SSE API]
-        model --> engine --> graph --> api
-    end
+The runtime sketch shows the main data path. In the source, `nc-server` is the composition root: it hosts the API and UI and supplies control implementations. `nc-api` defines the HTTP/SSE routes and controller interfaces. `nc-engine` derives inventory, graph, inference, and history results; `nc-store` persists the durable records; `nc-model` carries shared contracts.
 
-    db[(Local PostgreSQL)]
-    ui[React and TypeScript interface]
-    lab[Synthetic research lab]
-    fixtures[Versioned fixtures]
+The crate dependency edges from the Cargo manifests are:
 
-    observe --> model
-    capture --> model
-    probes --> model
-    graph <--> db
-    api --> ui
-    lab --> fixtures --> engine
+```text
+nc-server  -> nc-api, nc-engine, nc-lab, nc-model, nc-observe, nc-store
+nc-api     -> nc-engine, nc-model, nc-observe, nc-store
+nc-engine  -> nc-graph, nc-model, nc-store
+nc-lab     -> nc-engine, nc-graph, nc-model, nc-store
+nc-observe -> nc-model
+nc-store   -> nc-model
+nc-graph   -> standalone graph algorithms
+web/       -> nc-server API (HTTP REST + SSE)
 ```
 
 ### Project map
