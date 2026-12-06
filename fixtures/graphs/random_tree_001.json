@@ -1,0 +1,94 @@
+{
+ "schema_version": 1,
+ "name": "random_tree_001",
+ "family": "random_tree",
+ "params": {
+  "n": 3,
+  "generator": "uniform Prüfer sequence (random.Random(seed))"
+ },
+ "seed": 3722959242,
+ "directed": false,
+ "weighted": false,
+ "nodes": [
+  0,
+  1,
+  2
+ ],
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ]
+ ],
+ "expected": {
+  "bfs_order_from_0": [
+   0,
+   1,
+   2
+  ],
+  "dfs_preorder_from_0": [
+   0,
+   1,
+   2
+  ],
+  "shortest_path_lengths_from_0": {
+   "0": 0,
+   "1": 1,
+   "2": 2
+  },
+  "density": 0.6666666666666666,
+  "betweenness_centrality": {
+   "0": 0.0,
+   "1": 1.0,
+   "2": 0.0
+  },
+  "closeness_centrality": {
+   "0": 0.6666666666666666,
+   "1": 1.0,
+   "2": 0.6666666666666666
+  },
+  "degree_centrality": {
+   "0": 0.5,
+   "1": 1.0,
+   "2": 0.5
+  },
+  "connected_components": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "num_components": 1,
+  "is_connected": true,
+  "degree": {
+   "0": 1,
+   "1": 2,
+   "2": 1
+  },
+  "articulation_points": [
+   1
+  ],
+  "bridges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "eigenvector_centrality": {
+   "0": 0.5000000000000001,
+   "1": 0.7071067811865474,
+   "2": 0.5000000000000001
+  },
+  "diameter": 2,
+  "algebraic_connectivity": 0.9999999999999998
+ }
+}

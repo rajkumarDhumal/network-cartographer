@@ -1,0 +1,72 @@
+{
+ "schema_version": 1,
+ "name": "grid_000",
+ "family": "grid",
+ "params": {
+  "rows": 1,
+  "cols": 2,
+  "n": 2,
+  "labeling": "row-major (r*cols+c)"
+ },
+ "seed": 124965185,
+ "directed": false,
+ "weighted": false,
+ "nodes": [
+  0,
+  1
+ ],
+ "edges": [
+  [
+   0,
+   1
+  ]
+ ],
+ "expected": {
+  "bfs_order_from_0": [
+   0,
+   1
+  ],
+  "dfs_preorder_from_0": [
+   0,
+   1
+  ],
+  "shortest_path_lengths_from_0": {
+   "0": 0,
+   "1": 1
+  },
+  "density": 1.0,
+  "betweenness_centrality": {
+   "0": 0.0,
+   "1": 0.0
+  },
+  "closeness_centrality": {
+   "0": 1.0,
+   "1": 1.0
+  },
+  "degree_centrality": {
+   "0": 1.0,
+   "1": 1.0
+  },
+  "connected_components": [
+   [
+    0,
+    1
+   ]
+  ],
+  "num_components": 1,
+  "is_connected": true,
+  "degree": {
+   "0": 1,
+   "1": 1
+  },
+  "articulation_points": [],
+  "bridges": [
+   [
+    0,
+    1
+   ]
+  ],
+  "diameter": 1,
+  "algebraic_connectivity": 2.0
+ }
+}

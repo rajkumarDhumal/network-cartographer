@@ -1,0 +1,193 @@
+{
+ "schema_version": 1,
+ "name": "lan_hierarchy_000",
+ "family": "lan_hierarchy",
+ "params": {
+  "cores": 1,
+  "distribution": 1,
+  "access_per_distribution": 2,
+  "hosts_per_access_range": [
+   1,
+   3
+  ],
+  "dual_homed_distribution": false,
+  "n": 7,
+  "roles": {
+   "core": [
+    0
+   ],
+   "distribution": [
+    1
+   ],
+   "access": [
+    2,
+    5
+   ],
+   "host": [
+    3,
+    4,
+    6
+   ]
+  },
+  "labeling": "BFS creation order: core(s) first, then each distribution followed by its access switches and their hosts"
+ },
+ "seed": 2397707916,
+ "directed": false,
+ "weighted": false,
+ "nodes": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   5,
+   6
+  ]
+ ],
+ "expected": {
+  "bfs_order_from_0": [
+   0,
+   1,
+   2,
+   5,
+   3,
+   4,
+   6
+  ],
+  "dfs_preorder_from_0": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "shortest_path_lengths_from_0": {
+   "0": 0,
+   "1": 1,
+   "2": 2,
+   "3": 3,
+   "4": 3,
+   "5": 2,
+   "6": 3
+  },
+  "density": 0.2857142857142857,
+  "betweenness_centrality": {
+   "0": 0.0,
+   "1": 0.7333333333333333,
+   "2": 0.6,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.3333333333333333,
+   "6": 0.0
+  },
+  "closeness_centrality": {
+   "0": 0.42857142857142855,
+   "1": 0.6666666666666666,
+   "2": 0.6,
+   "3": 0.4,
+   "4": 0.4,
+   "5": 0.5,
+   "6": 0.35294117647058826
+  },
+  "degree_centrality": {
+   "0": 0.16666666666666666,
+   "1": 0.5,
+   "2": 0.5,
+   "3": 0.16666666666666666,
+   "4": 0.16666666666666666,
+   "5": 0.3333333333333333,
+   "6": 0.16666666666666666
+  },
+  "connected_components": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  ],
+  "num_components": 1,
+  "is_connected": true,
+  "degree": {
+   "0": 1,
+   "1": 3,
+   "2": 3,
+   "3": 1,
+   "4": 1,
+   "5": 2,
+   "6": 1
+  },
+  "articulation_points": [
+   1,
+   2,
+   5
+  ],
+  "bridges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "eigenvector_centrality": {
+   "0": 0.2808009768486733,
+   "1": 0.5764509452353923,
+   "2": 0.5344237679460084,
+   "3": 0.26032868421979677,
+   "4": 0.26032868421979677,
+   "5": 0.3681603558983798,
+   "6": 0.17933839544838553
+  },
+  "diameter": 4,
+  "algebraic_connectivity": 0.3217196499578084
+ }
+}

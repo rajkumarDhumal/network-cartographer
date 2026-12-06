@@ -1,0 +1,25 @@
+[package]
+name = "nc-perf"
+description = "Plan §15 performance probes: graph scaling, ingest rate, 90-day query latency, retention dry run."
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Not a member of the main workspace (kept out of normal builds/tests); build with
+#   cargo run --release --manifest-path scripts/perf/bench/Cargo.toml -- <command>
+[workspace]
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = "0.4.45"
+nc-engine = { path = "../../../crates/nc-engine" }
+nc-graph = { path = "../../../crates/nc-graph" }
+nc-model = { path = "../../../crates/nc-model" }
+nc-store = { path = "../../../crates/nc-store" }
+serde_json = "1.0.154"
+tokio = { version = "1.54.1", features = ["full"] }
+toml = "1.2.3"
+ulid = "3.0.0"
+
+[profile.release]
+debug = false

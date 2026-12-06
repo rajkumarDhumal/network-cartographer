@@ -1,0 +1,86 @@
+{
+ "schema_version": 1,
+ "name": "cycle_000",
+ "family": "cycle",
+ "params": {
+  "n": 3
+ },
+ "seed": 984224926,
+ "directed": false,
+ "weighted": false,
+ "nodes": [
+  0,
+  1,
+  2
+ ],
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   2
+  ]
+ ],
+ "expected": {
+  "bfs_order_from_0": [
+   0,
+   1,
+   2
+  ],
+  "dfs_preorder_from_0": [
+   0,
+   1,
+   2
+  ],
+  "shortest_path_lengths_from_0": {
+   "0": 0,
+   "1": 1,
+   "2": 1
+  },
+  "density": 1.0,
+  "betweenness_centrality": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0
+  },
+  "closeness_centrality": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 1.0
+  },
+  "degree_centrality": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 1.0
+  },
+  "connected_components": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "num_components": 1,
+  "is_connected": true,
+  "degree": {
+   "0": 2,
+   "1": 2,
+   "2": 2
+  },
+  "articulation_points": [],
+  "bridges": [],
+  "eigenvector_centrality": {
+   "0": 0.5773502691896258,
+   "1": 0.5773502691896257,
+   "2": 0.5773502691896258
+  },
+  "diameter": 1,
+  "algebraic_connectivity": 3.0
+ }
+}

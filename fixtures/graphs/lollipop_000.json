@@ -1,0 +1,109 @@
+{
+ "schema_version": 1,
+ "name": "lollipop_000",
+ "family": "lollipop",
+ "params": {
+  "m": 3,
+  "n_path": 1,
+  "n": 4
+ },
+ "seed": 3720548547,
+ "directed": false,
+ "weighted": false,
+ "nodes": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "expected": {
+  "bfs_order_from_0": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "dfs_preorder_from_0": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "shortest_path_lengths_from_0": {
+   "0": 0,
+   "1": 1,
+   "2": 1,
+   "3": 2
+  },
+  "density": 0.6666666666666666,
+  "betweenness_centrality": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.6666666666666666,
+   "3": 0.0
+  },
+  "closeness_centrality": {
+   "0": 0.75,
+   "1": 0.75,
+   "2": 1.0,
+   "3": 0.6
+  },
+  "degree_centrality": {
+   "0": 0.6666666666666666,
+   "1": 0.6666666666666666,
+   "2": 1.0,
+   "3": 0.3333333333333333
+  },
+  "connected_components": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "num_components": 1,
+  "is_connected": true,
+  "degree": {
+   "0": 2,
+   "1": 2,
+   "2": 3,
+   "3": 1
+  },
+  "articulation_points": [
+   2
+  ],
+  "bridges": [
+   [
+    2,
+    3
+   ]
+  ],
+  "eigenvector_centrality": {
+   "0": 0.5227207256439816,
+   "1": 0.5227207256439814,
+   "2": 0.6116284573553772,
+   "3": 0.28184519885486853
+  },
+  "diameter": 2,
+  "algebraic_connectivity": 1.0
+ }
+}

@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["spikes", "spikes2"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# Dense eigen-solvers are very slow unoptimized; keep debug test runs fast.
+[profile.dev.package.nalgebra]
+opt-level = 3
+[profile.dev.package.simba]
+opt-level = 3
+# Lab experiments run thousands of simulations inside the (debug) server: keep them fast.
+[profile.dev.package.nc-lab]
+opt-level = 3
+[profile.dev.package.nc-engine]
+opt-level = 3
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+

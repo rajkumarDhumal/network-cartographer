@@ -1,0 +1,18 @@
+[package]
+name = "nc-engine"
+description = "Derivations: graph construction from evidence, analyses (no HTTP, no platform code)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = { version = "0.4.45", features = ["serde"] }
+nc-graph = { version = "0.1.0", path = "../nc-graph" }
+nc-model = { version = "0.1.0", path = "../nc-model" }
+nc-store = { version = "0.1.0", path = "../nc-store" }
+serde_json = "1.0.154"
+ulid = "3.0.0"

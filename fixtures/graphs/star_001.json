@@ -1,0 +1,94 @@
+{
+ "schema_version": 1,
+ "name": "star_001",
+ "family": "star",
+ "params": {
+  "leaves": 2,
+  "n": 3
+ },
+ "seed": 3048472706,
+ "directed": false,
+ "weighted": false,
+ "nodes": [
+  0,
+  1,
+  2
+ ],
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ]
+ ],
+ "expected": {
+  "bfs_order_from_0": [
+   0,
+   1,
+   2
+  ],
+  "dfs_preorder_from_0": [
+   0,
+   1,
+   2
+  ],
+  "shortest_path_lengths_from_0": {
+   "0": 0,
+   "1": 1,
+   "2": 1
+  },
+  "density": 0.6666666666666666,
+  "betweenness_centrality": {
+   "0": 1.0,
+   "1": 0.0,
+   "2": 0.0
+  },
+  "closeness_centrality": {
+   "0": 1.0,
+   "1": 0.6666666666666666,
+   "2": 0.6666666666666666
+  },
+  "degree_centrality": {
+   "0": 1.0,
+   "1": 0.5,
+   "2": 0.5
+  },
+  "connected_components": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "num_components": 1,
+  "is_connected": true,
+  "degree": {
+   "0": 2,
+   "1": 1,
+   "2": 1
+  },
+  "articulation_points": [
+   0
+  ],
+  "bridges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "eigenvector_centrality": {
+   "0": 0.7071067811865476,
+   "1": 0.4999999999999999,
+   "2": 0.5000000000000001
+  },
+  "diameter": 2,
+  "algebraic_connectivity": 1.0
+ }
+}

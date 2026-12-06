@@ -1,0 +1,25 @@
+//! Derivations over stored evidence. Knows nothing about HTTP or Windows (plan section 16).
+pub mod alias;
+pub mod coverage;
+pub mod eig;
+pub mod findings;
+pub mod fingerprint;
+pub mod graph_build;
+pub mod hints;
+pub mod history;
+pub mod hypotheses;
+pub mod identity;
+pub mod l3;
+pub mod lan;
+pub mod load;
+pub mod medium;
+pub mod nat;
+pub mod passive;
+pub mod predict;
+pub mod presence;
+pub mod sampling;
+pub mod security;
+pub mod survey;
+pub mod timeseries;
+pub mod traffic;
+pub mod wifi;

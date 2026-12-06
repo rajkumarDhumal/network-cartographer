@@ -1,0 +1,27 @@
+[package]
+name = "nc-lab"
+description = "Synthetic research lab: network generators, observation simulator, evaluation metrics, experiments (plan §8)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "nc-lab"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = { version = "0.4.45", features = ["serde"] }
+nc-engine = { version = "0.1.0", path = "../nc-engine" }
+nc-graph = { version = "0.1.0", path = "../nc-graph" }
+nc-model = { version = "0.1.0", path = "../nc-model" }
+nc-store = { version = "0.1.0", path = "../nc-store" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.10"
+tokio = { version = "1.54.1", features = ["full"] }
+ulid = "3.0.0"

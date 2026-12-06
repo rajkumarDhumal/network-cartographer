@@ -1,0 +1,25 @@
+[package]
+name = "nc-observe"
+description = "Platform observation: Windows host APIs (IP Helper, NLM, WLAN, WinRT) and capability probing."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = "0.4.45"
+flate2 = "1.1.11"
+nc-model = { version = "0.1.0", path = "../nc-model" }
+tokio = { version = "1.54.1", features = ["sync"] }
+tracing = "0.1.44"
+ureq = { version = "3.6.0", default-features = false, features = ["rustls"] }
+rustls = { version = "0.23.48", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+x509-parser = "0.18"
+
+[target."cfg(windows)".dependencies]
+libloading = "0.8"
+windows = { version = "0.101.0", features = ["Networking_Connectivity", "Security_Authorization_AppCapabilityAccess", "Foundation", "Foundation_Collections", "Win32_Networking_NetworkListManager", "Win32_System_Com"] }
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_NetworkManagement_WiFi", "Win32_Networking_WinSock", "Win32_Security", "Win32_System_Diagnostics_ToolHelp", "Win32_System_IO", "Win32_System_Threading"] }

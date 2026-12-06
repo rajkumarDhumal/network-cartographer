@@ -1,0 +1,5 @@
+# Workspace formatting (Phase 13). The code base was written with long lines; 150 keeps the diff small and
+# readable on wide screens.
+edition = "2024"
+max_width = 150
+use_small_heuristics = "Max"

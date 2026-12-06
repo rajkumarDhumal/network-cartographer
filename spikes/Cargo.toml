@@ -1,0 +1,13 @@
+[package]
+name = "nc-spikes"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Phase 0 throwaway technical spikes for Network Cartographer (not production code)"
+
+[dependencies]
+etherparse = "0.21.1"
+pcap = "2.5.0"
+socket2 = { version = "0.6.5", features = ["all"] }
+windows = { version = "0.101.0", features = ["Networking_Connectivity", "Security_Authorization_AppCapabilityAccess", "Foundation", "Foundation_Collections"] }
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_NetworkManagement_WiFi", "Win32_Networking_WinSock", "Win32_System_Performance", "Win32_System_IO"] }

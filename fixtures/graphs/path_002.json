@@ -1,0 +1,112 @@
+{
+ "schema_version": 1,
+ "name": "path_002",
+ "family": "path",
+ "params": {
+  "n": 4
+ },
+ "seed": 1801451338,
+ "directed": false,
+ "weighted": false,
+ "nodes": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "expected": {
+  "bfs_order_from_0": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "dfs_preorder_from_0": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "shortest_path_lengths_from_0": {
+   "0": 0,
+   "1": 1,
+   "2": 2,
+   "3": 3
+  },
+  "density": 0.5,
+  "betweenness_centrality": {
+   "0": 0.0,
+   "1": 0.6666666666666666,
+   "2": 0.6666666666666666,
+   "3": 0.0
+  },
+  "closeness_centrality": {
+   "0": 0.5,
+   "1": 0.75,
+   "2": 0.75,
+   "3": 0.5
+  },
+  "degree_centrality": {
+   "0": 0.3333333333333333,
+   "1": 0.6666666666666666,
+   "2": 0.6666666666666666,
+   "3": 0.3333333333333333
+  },
+  "connected_components": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "num_components": 1,
+  "is_connected": true,
+  "degree": {
+   "0": 1,
+   "1": 2,
+   "2": 2,
+   "3": 1
+  },
+  "articulation_points": [
+   1,
+   2
+  ],
+  "bridges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "eigenvector_centrality": {
+   "0": 0.3717480344601847,
+   "1": 0.6015009550075459,
+   "2": 0.6015009550075455,
+   "3": 0.37174803446018434
+  },
+  "diameter": 3,
+  "algebraic_connectivity": 0.585786437626905
+ }
+}

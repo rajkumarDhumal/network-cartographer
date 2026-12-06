@@ -1,0 +1,20 @@
+[package]
+name = "nc-store"
+description = "PostgreSQL persistence: migrations, repositories, partition maintenance."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = "0.4.45"
+nc-model = { version = "0.1.0", path = "../nc-model" }
+serde = "1.0.229"
+serde_json = "1.0.154"
+sqlx = { version = "0.9.1", default-features = false, features = ["postgres", "runtime-tokio", "macros", "migrate", "chrono", "uuid", "json", "ipnet"] }
+thiserror = "2.0.21"
+ulid = "3.0.0"
+uuid = "1.29.3"

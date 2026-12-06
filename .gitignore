@@ -1,0 +1,37 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Node / frontend
+node_modules/
+web/dist/
+
+# Python research env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local data, captures, secrets
+datasets/large/
+*.pcap
+*.pcapng
+.env
+*.local.toml
+config/observer-id
+
+# Spike raw outputs may contain MACs/hostnames of real devices
+spikes/results/raw/
+spikes2/results/r1_raw/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# API token for local dev
+config/dev-token
+
+# Downloaded datasets (regenerable)
+data/
