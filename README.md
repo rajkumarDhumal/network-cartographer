@@ -1,142 +1,173 @@
-# Network Cartographer
+<p align="center">
+  <img src="assets/network-cartographer-banner.svg" alt="Network Cartographer — map what you can observe; show what you cannot" width="100%">
+</p>
 
-**A local, evidence-first network observability and topology research tool for Windows.** Network Cartographer gathers measurements available from one computer, builds a time-aware model of the visible network, and shows what each conclusion is based on.
+<p align="center">
+  <img alt="Active development" src="https://img.shields.io/badge/status-active%20development-42c9a5?style=flat-square">
+  <img alt="Windows 11" src="https://img.shields.io/badge/platform-Windows%2011-4b9fe8?style=flat-square">
+  <img alt="Rust backend" src="https://img.shields.io/badge/backend-Rust-cc7545?style=flat-square">
+  <img alt="React and TypeScript" src="https://img.shields.io/badge/frontend-React%20%2B%20TypeScript-589fc8?style=flat-square">
+</p>
 
-It is designed around one rule: a useful map must say both what it knows and what it cannot see. Observations, inferences, predictions, simulations, and unknowns are kept distinct throughout the product.
+<p align="center">
+  <strong>A local network observatory built around evidence, uncertainty, and honest visibility.</strong><br>
+  See what your vantage point can reveal. Keep every conclusion tied to how it was learned.
+</p>
 
-```text
-                         NETWORK CARTOGRAPHER
-     observations             reasoning              exploration
-  +----------------+      +----------------+      +----------------+
-  | Windows host   | ---> | Rust services  | ---> | Local web UI   |
-  | Wi-Fi + LAN    |      | evidence +     |      | maps, history, |
-  | authorized     |      | confidence     |      | findings, lab  |
-  | probes         |      +-------+--------+      +----------------+
-  +----------------+              |
-                                  v
-                          +---------------+
-                          | PostgreSQL    |
-                          | local history |
-                          +---------------+
-```
+<p align="center">
+  <a href="#-at-a-glance">Overview</a> ·
+  <a href="#-capabilities">Capabilities</a> ·
+  <a href="#-architecture">Architecture</a> ·
+  <a href="#-get-started">Get started</a> ·
+  <a href="doc/plan.md">Roadmap</a>
+</p>
 
-> **Project status:** active development. The implementation includes the core observation and mapping workflows, presence and inference views, history, enterprise topology experiments, and a synthetic research lab. Several acceptance goals still need validation on authorized real networks. This is not a released or production-certified product.
+---
 
-## What it does
+## 🧭 At a glance
 
-- **Observes the host and visible network:** interfaces, routes, neighbour information, Wi-Fi details, device sightings, service announcements, and supported traffic metadata.
-- **Builds a time-aware inventory and graph:** devices, subnets, routers, evidence-backed relationships, changes, and topology hypotheses.
-- **Analyzes infrastructure:** Wi-Fi and security findings, upstream and NAT evidence, coverage limits, presence estimates, and enterprise L3 topology.
-- **Explains evidence:** facts carry provenance and an epistemic label instead of being presented as certainty.
-- **Supports repeatable experiments:** synthetic networks with known ground truth let algorithms be compared against measurable outcomes.
-- **Runs locally:** a Rust API and web interface backed by PostgreSQL; Python is used for research and fixture generation only.
+Network Cartographer is a local web application for observing a network from an ordinary Windows computer. It collects measurements the host can access, builds an evidence-backed inventory and topology model, and makes uncertainty visible instead of filling gaps with guesses.
 
-## How to read a result
-
-```text
- OBSERVED     directly measured, with its source and time
- INFERRED     a present-state estimate from one or more observations
- PREDICTED    an estimate about a future or not-yet-explored state
- SIMULATED    the result of a what-if experiment, not a live-network fact
- UNKNOWN      unavailable from this vantage point or not supported by evidence
-```
-
-The map is a model of the **observer’s vantage point**, not a promise of complete network visibility. Confidence, freshness, and supporting evidence matter; two devices with similar names or identifiers are not automatically treated as the same device.
-
-## Current implementation snapshot
-
-Status summarized from the implementation plan and research results dated **2026-12-06**:
-
-| Area | Current state |
+| | |
 |---|---|
-| Host observation, sessions, discovery, inventory, and graph | Implemented in the Rust workspace and local UI |
-| Infrastructure, Wi-Fi, security checks, and coverage reporting | Implemented; results depend on Windows permissions, adapter support, and network policy |
-| Traffic and passive capture | Own-host and visible broadcast/multicast metadata; visibility is vantage-point limited |
-| Presence and topology inference | API, UI, and synthetic-lab workflows are present; some identity and real multi-AP acceptance gates remain open |
-| History, changes, and forecasts | Implemented; forecasts are withheld until sufficient history is available |
-| Enterprise L3 topology | Implemented and evaluated in the lab; matching against real enterprise documentation awaits an authorized network |
-| Research track | Some experiments have go/no-go results; other work requires a wired vantage point or owner-led survey |
+| **Runs on** | Windows 11, with a local Rust server and React UI |
+| **Stores data in** | PostgreSQL on the local machine |
+| **Research tools** | Python for experiments and fixtures; never a production dependency |
+| **Project state** | Active development; lab results exist, while several real-network acceptance gates remain open |
 
-See [`doc/plan.md`](doc/plan.md) for scope and acceptance criteria, [`doc/research/phase0_results.md`](doc/research/phase0_results.md) for measured results, and [`doc/adr/`](doc/adr/) for architecture decisions.
+> [!NOTE]
+> This is an evolving research and engineering project, not a released or production-certified product. See the [implementation plan](doc/plan.md) and [measured results](doc/research/phase0_results.md) for current scope and limitations.
 
-## Important visibility limits
+## ✨ Capabilities
 
-An ordinary Wi-Fi client generally cannot see other clients’ unicast application traffic or the internal state of an access point or switch. Client isolation, VLANs, host firewalls, and adapter capabilities can reduce discovery further. Network Cartographer reports these gaps as limits on evidence; it does not claim to reconstruct traffic or topology that the observer cannot measure.
+### Discover and map
 
-Passive capture is optional and is limited to traffic visible to the local adapter, such as the host’s own traffic and eligible broadcast or multicast frames. It does not provide other clients’ private unicast traffic. Active discovery and diagnostics are bounded by the application’s authorization and rate controls; use them only on networks where you have permission.
+- Observe host interfaces, routes, neighbours, connections, and supported Wi-Fi details.
+- Discover visible devices and services, then organize sightings into an evidence-backed inventory.
+- Build L2/L3 graph views, inspect edge evidence, compare sessions, and track network changes.
+- Report coverage limits so an empty view is not mistaken for proof that a device or path does not exist.
 
-## Architecture
+### Understand and investigate
 
-```text
- Windows observation APIs / optional Npcap
-                    |
-                    v
-  +-------------------------------------------+
-  | Rust workspace                            |
-  | model -> observe -> engine / graph -> API |
-  |                         |                 |
-  |                    PostgreSQL             |
-  +-------------------------+-----------------+
-                            | REST + SSE
-                            v
-                  React + TypeScript UI
+- Explore Wi-Fi, infrastructure, DNS and traffic metadata, security findings, and network health.
+- Estimate device presence and compare observed counts with available access-point signals.
+- Examine topology hypotheses, history, forecasts, and enterprise L3 maps.
+- Run synthetic experiments where the ground truth is known and algorithms can be scored.
 
-  Python research tools ---> versioned fixtures / lab comparisons
-  (not used by the production server or web app)
+### Keep evidence visible
+
+| Label | What it means |
+|:--|:--|
+| **Observed** | Measured directly, with source and time |
+| **Inferred** | Estimated about the current network from evidence |
+| **Predicted** | Estimated about a future or unexplored state |
+| **Simulated** | Produced by a what-if model, not claimed as live network truth |
+| **Unknown** | Not available from this vantage point or not supported by evidence |
+
+Every map is a view from the observing computer—not a promise of complete network visibility. Confidence, freshness, provenance, and alternative explanations remain part of the result.
+
+## 🗺️ Architecture
+
+```mermaid
+flowchart LR
+    subgraph host[Windows observing computer]
+        observe[Host and Wi-Fi observations]
+        capture[Optional visible-frame capture]
+        probes[Authorized, bounded probes]
+    end
+
+    subgraph core[Rust application]
+        model[Evidence model]
+        engine[Discovery and inference]
+        graph[Graph and history]
+        api[Local REST and SSE API]
+        model --> engine --> graph --> api
+    end
+
+    db[(Local PostgreSQL)]
+    ui[React and TypeScript interface]
+    lab[Synthetic research lab]
+    fixtures[Versioned fixtures]
+
+    observe --> model
+    capture --> model
+    probes --> model
+    graph <--> db
+    api --> ui
+    lab --> fixtures --> engine
 ```
 
-### Main components
+### Project map
 
-| Path | Responsibility |
-|---|---|
-| `crates/nc-model` | Shared domain types, evidence labels, capabilities, and observation contracts |
-| `crates/nc-observe` | Windows host/network observation and optional packet capture/parsing |
-| `crates/nc-engine` | Discovery, identity, inference, presence, history, and analysis workflows |
-| `crates/nc-graph` | Graph algorithms, connectivity, paths, and metrics |
+| Location | What lives there |
+|:--|:--|
+| `crates/nc-model` | Domain types, capabilities, and evidence contracts |
+| `crates/nc-observe` | Windows observation and optional capture/parsing |
+| `crates/nc-engine` | Discovery, identity, inference, presence, and analysis |
+| `crates/nc-graph` | Paths, connectivity, graph metrics, and traversal |
 | `crates/nc-store` | PostgreSQL persistence, migrations, and data lifecycle |
-| `crates/nc-api` | Local REST/SSE API, authentication, and OpenAPI description |
-| `crates/nc-server` | Application server and bundled UI hosting |
-| `crates/nc-lab` | Synthetic network and experiment support |
-| `web/` | React, TypeScript, Vite interface |
-| `migrations/` | Database schema migrations |
-| `research/` | Python research tools and reproducible fixture generation |
-| `fixtures/` | Versioned golden fixtures used by the project |
-| `spikes/`, `spikes2/` | Exploratory experiments and their documented results |
-| `doc/adr/`, `doc/research/`, `doc/plan.md` | Decisions, research, and implementation plan |
+| `crates/nc-api` · `crates/nc-server` | Local API, authentication, server, and UI hosting |
+| `crates/nc-lab` | Synthetic networks and experiment workflows |
+| `web/` | React, TypeScript, and Vite interface |
+| `research/` · `fixtures/` | Python research tools and versioned fixtures |
+| `doc/` | Plan, architecture decisions, research, and security notes |
+| `spikes/` · `spikes2/` | Exploratory experiments and result summaries |
 
-The API exposes workflows for sessions, discovery, inventory, graph evidence, infrastructure, Wi-Fi, findings, coverage, traffic, the lab, presence, inference, history, enterprise topology, surveys, LAN insight, and data deletion. The OpenAPI document is available from the local server at `/api/v1/openapi.json`.
+The local OpenAPI description is served at `/api/v1/openapi.json`.
 
-## Requirements
+## 📍 Implementation snapshot
 
-The primary target is Windows 11.
+Status summarized from the plan and research notes dated **2026-12-06**.
 
-- Rust stable with the MSVC target and Visual Studio 2022 Build Tools (C++ workload)
+| Area | State |
+|:--|:--|
+| Host observation, sessions, discovery, inventory, and graph | Implemented in the Rust workspace and UI |
+| Infrastructure, Wi-Fi, security findings, and coverage reporting | Implemented; results depend on adapter support, Windows permissions, and network policy |
+| Presence, topology inference, history, and forecasts | APIs and views are present; identity and real multi-AP validation remain open |
+| Enterprise L3 topology | Lab workflow implemented; validation against real enterprise network documentation remains open |
+| Research track | Several workstreams have measured go/no-go results; others need a wired vantage point or owner-led survey |
+
+The synthetic lab is useful for checking algorithms against modeled ground truth. It does not substitute for validating the product on diverse real networks.
+
+## 👁️ Visibility and safety
+
+> [!IMPORTANT]
+> An ordinary Wi-Fi client generally cannot see other clients’ unicast application traffic or internal switch/access-point state. Client isolation, VLANs, firewalls, and adapter capabilities can narrow visibility further.
+
+Optional passive capture is limited to frames visible to the local adapter, such as the host’s own traffic and eligible broadcast or multicast traffic. It does not reveal other clients’ private unicast traffic. Active discovery and diagnostics use authorization and rate controls; run them only on networks you own or are authorized to assess.
+
+The application is designed to run unelevated and bind to loopback. Read the [prober authorization model](doc/security/prober_authorization.md) and [ADR 0002](doc/adr/0002-privilege-and-safety-model.md) before enabling active probes.
+
+## 🚀 Get started
+
+### Requirements
+
+- Windows 11
+- Rust stable with the MSVC target
+- Visual Studio 2022 Build Tools with the C++ workload
 - Node.js LTS and npm
 - PostgreSQL 17 on localhost
-- Optional: Npcap for supported passive capture; some capture development workflows also need the Npcap SDK
-- Optional: `uv` and Python 3.12 for the research environment
+- Optional: Npcap for supported passive capture
+- Optional: `uv` and Python 3.12 for research tools
 
-Capabilities depend on the adapter, Windows version and permissions, installed components, and network policy. The app should report unavailable capabilities rather than imply they worked.
+Capabilities vary with the adapter, Windows permissions, installed components, and network policy. The application reports unavailable capabilities rather than treating them as successful observations.
 
-## Local setup and run
+### Build and run
 
-Create local configuration from the application’s expected settings. Keep credentials and generated local identifiers on this machine; the `config/` local files are ignored by Git.
+Create local configuration for the PostgreSQL instance first. Keep local credentials and generated identifiers under `config/`; these files are ignored by Git.
 
 ```powershell
-# Build the Rust workspace
 cargo build --workspace
 
-# Build the web UI
 Push-Location web
 npm ci
 npm run build
 Pop-Location
 
-# Start the local server (PostgreSQL must be available)
 cargo run -p nc-server
 ```
 
-The server listens on loopback at `http://127.0.0.1:7878`. For UI hot reload, leave the Rust server running and start Vite in another terminal:
+Open **http://127.0.0.1:7878**. For UI hot reload, keep the Rust server running and start Vite in a second terminal:
 
 ```powershell
 Push-Location web
@@ -144,9 +175,9 @@ npm run dev
 Pop-Location
 ```
 
-The development UI is normally at `http://localhost:5173`. Local API authentication uses the development token generated under `config/`; do not commit or share it.
+The development UI is normally available at **http://localhost:5173**. The local development token is generated under `config/`; do not commit or share it.
 
-## Checks
+### Run checks
 
 ```powershell
 cargo test --workspace
@@ -157,16 +188,24 @@ npm run typecheck
 Pop-Location
 ```
 
-Research environment setup and fixture regeneration instructions are in [`research/README.md`](research/README.md). Research scripts and Python dependencies are not required to run the application.
+For research setup and fixture generation, see [`research/README.md`](research/README.md).
 
-## Privacy and safety
+## 🔐 Privacy notes
 
-- The server binds to loopback by default and the application is designed to run without elevation.
-- Local database settings, API tokens, generated observer identity, packet captures, and raw local measurement logs should remain untracked.
-- Discovery is subject to recorded authorization, scope limits, rate limits, audit records, and a stop control.
-- Use active features only on networks you own or are authorized to assess.
-- Review [`doc/security/prober_authorization.md`](doc/security/prober_authorization.md) and [ADR 0002](doc/adr/0002-privilege-and-safety-model.md) before enabling active probes.
+- Local database settings, API tokens, generated observer IDs, packet captures, and raw local measurement logs should remain untracked.
+- Discovery follows recorded authorization, bounded scope, rate limits, audit records, and a stop control.
+- Python research tools are isolated from the production server and web application.
 
-## License
+## 📚 Further reading
 
-The workspace declares the MIT license in `Cargo.toml`. A standalone license file is not yet present.
+| | |
+|:--|:--|
+| **Roadmap and acceptance gates** | [`doc/plan.md`](doc/plan.md) |
+| **Architecture decisions** | [`doc/adr/`](doc/adr/) |
+| **Measured implementation results** | [`doc/research/phase0_results.md`](doc/research/phase0_results.md) |
+| **Research overview** | [`doc/research/`](doc/research/) |
+| **Authorized probing model** | [`doc/security/prober_authorization.md`](doc/security/prober_authorization.md) |
+
+---
+
+<p align="center"><sub>Network Cartographer · Local first · Evidence before certainty</sub></p>
