@@ -329,4 +329,6 @@ The Discovery experiment also needs a separate lab database, set through the `NC
 - [`doc/img/`](doc/img/): the eight diagrams above, as SVG
 - [`research/README.md`](research/README.md): the Python research environment
 
+Released under the [MIT License](LICENSE).
+
 Local first. Evidence before certainty.
